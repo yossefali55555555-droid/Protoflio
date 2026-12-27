@@ -1,18 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07090D" />
-    <meta name="description" content="Youssef Ali — web developer focused on website business logic testing and secure code review." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>Youssef Ali — Web Developer & Business Logic Testing</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Youssef Ali — Cinematic Technical Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-text">INITIALIZING&nbsp;ENVIRONMENT</div>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+  </div>
+</div>
+
+<!-- WebGL canvas -->
+<canvas id="webgl"></canvas>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">YA</span>&nbsp;//&nbsp;TECHNICAL&nbsp;PORTFOLIO</div>
+  <div class="brand-right">2026 · CINEMATIC BUILD</div>
+</header>
+
+<!-- Scene progress -->
+<nav id="dots" aria-label="scene navigation"></nav>
+
+<!-- Scroll hint -->
+<div id="hint"><span>SCROLL TO ENTER</span><i></i></div>
+
+<!-- Overlays -->
+<main id="overlay">
+
+  <section class="scene left" data-scene="0">
+    <div class="kick">01 — SYSTEM AWAKENING</div>
+    <h1 class="display">YOUSSEF<br>ALI</h1>
+    <div class="rule"></div>
+    <p class="sub"><b>Backend Engineer</b> <span class="x">×</span> <b class="cy">Application Security</b></p>
+  </section>
+
+  <section class="scene left" data-scene="1">
+    <div class="kick">02 — DIGITAL IDENTITY</div>
+    <h2 class="head">I build secure backends —<br>and I understand exactly<br>how they <span class="cy">break</span>.</h2>
+    <p class="mono dim">Node.js · TypeScript · MongoDB · Redis &nbsp;&nbsp;//&nbsp;&nbsp; Burp Suite · OWASP · Bug Bounty</p>
+  </section>
+
+  <section class="scene top center" data-scene="2">
+    <div class="kick">03 — CYBERSECURITY</div>
+    <h2 class="head">Real targets.<br><span class="cy">Real findings.</span></h2>
+    <p class="mono">XSS · SQLi · SSRF · JWT · GraphQL · IDOR</p>
+    <p class="mono dim">Burp Suite · live bug-bounty testing · HackerOne-validated reports</p>
+  </section>
+
+  <section class="scene top center" data-scene="3">
+    <div class="kick">04 — BACKEND ENGINEERING</div>
+    <h2 class="head">Inside the<br><span class="gr">Social-Media API</span></h2>
+    <p class="mono dim">Express 5 · JWT access + refresh · Redis sessions · OTP lockout<br>Socket.IO real-time · Multer + ImageKit · strict TypeScript</p>
+  </section>
+
+  <section class="scene bottom center" data-scene="4">
+    <div class="kick">05 — EVIDENCE CHAMBER</div>
+    <h2 class="head">Proof of work</h2>
+    <p class="mono dim">Every panel is a real artifact — sanitized, never fabricated.</p>
+  </section>
+
+  <section class="scene bottom center" data-scene="5">
+    <div class="kick">06 — PROJECTS</div>
+    <h2 class="head">Selected work</h2>
+    <p class="mono dim">Social-Media API &nbsp;·&nbsp; Backend Diploma builds &nbsp;·&nbsp; Security research</p>
+  </section>
+
+  <section class="scene right" data-scene="6">
+    <div class="kick">07 — PROFESSIONAL IDENTITY</div>
+    <h2 class="head">A builder who thinks<br>like an <span class="cy">attacker</span></h2>
+    <ul class="edge mono">
+      <li><b>Validates inputs</b> — because weak validation is bypassable.</li>
+      <li><b>Designs auth carefully</b> — because tokens get abused.</li>
+      <li><b>Ships with a threat model</b> — because recon finds everything.</li>
+    </ul>
+  </section>
+
+  <section class="scene center" data-scene="7">
+    <div class="kick">08 — ENTER</div>
+    <h1 class="display small">YOUSSEF ALI</h1>
+    <p class="sub"><b>Backend Engineer</b> <span class="x">×</span> <b class="cy">Application Security</b></p>
+    <div class="contact mono">
+      <a href="mailto:yossefali55555555@gmail.com"><span>EMAIL</span>yossefali55555555@gmail.com</a>
+      <a href="https://github.com/yossefali55555555-droid" target="_blank" rel="noopener"><span>GITHUB</span>github.com/yossefali55555555-droid</a>
+      <a href="https://linkedin.com/in/yossef-ali-2288a5268" target="_blank" rel="noopener"><span>LINKEDIN</span>linkedin.com/in/yossef-ali-2288a5268</a>
+      <a href="https://protoflio-pi-peach.vercel.app" target="_blank" rel="noopener"><span>PORTFOLIO</span>protoflio-pi-peach.vercel.app</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- WebGL unavailable fallback -->
+<div id="noWebgl" hidden>
+  <div class="nw-inner">
+    <div class="kick">CINEMATIC MODE UNAVAILABLE</div>
+    <p>Your browser could not start WebGL, so the 3D experience is disabled. The content and evidence are shown below, and the PowerPoint / PDF versions are included in this folder.</p>
+  </div>
+</div>
+
+<!-- vendored libraries (classic scripts, attach to window) -->
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<!-- scroll length spacer: one viewport per scene -->
+<div id="scroll-spacer"></div>
+<script type="module" src="js/main.js"></script>
+</body>
 </html>
